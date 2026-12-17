@@ -6,7 +6,10 @@
 # requirements.txt keeps floors because it runs on your machine, not in an image.
 # Versions = what the suite was run against (14-sep-2026). To upgrade: raise a pin on purpose,
 # run the suite, deploy.
-fastapi==0.120.4
+fastapi==0.142.2
+# FastAPI's transitive Starlette, pinned on purpose: fastapi 0.120 capped it
+# below 0.50, which carried ten advisories (pip-audit, 17-dec-2026).
+starlette==1.7.0
 uvicorn==0.38.0
 neo4j==6.2.0
 # Embeddings for the semantic half of the search (services/vector.py) and the LLM router of
@@ -23,7 +26,7 @@ slowapi==0.1.10
 # from the signatures and the Pydantic models, so a different SDK is a different published surface.
 # Also: mcp 2.0.0 moved/removed `mcp.server.fastmcp` — going to 2.x means migrating the router, not
 # bumping a number.
-mcp==1.27.1
+mcp==1.30.0
 # The admin/v1 descriptor is built from the active domain profile (profiles/*.yaml via
 # pipeline/perfiles.py), which is YAML.
 pyyaml==6.0.3
